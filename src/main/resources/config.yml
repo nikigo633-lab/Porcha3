@@ -1,0 +1,463 @@
+# ============================================================
+#                        П О Р Ч А
+#   Настройки ивента. После правки: /porcha reload
+#   Многие параметры меняются и командами (они сохраняются сюда).
+# ============================================================
+
+# Мир, в котором живёт порча
+world: world
+
+# Центр эпицентра (X и Z). Высота определяется автоматически по поверхности.
+# Менять можно только до первого запуска (или после /porcha reset).
+center:
+  x: 0
+  z: 0
+
+spread:
+  # Скорость распространения: сколько блоков заражается в секунду.
+  # 5 = очень медленно, 20 = заметно, 100+ = агрессивно.
+  speed: 20.0
+  # Во сколько раз медленнее порча идёт вверх и вниз (0.1 = в 10 раз медленнее).
+  vertical-factor: 0.1
+  # Максимальный радиус от центра (по горизонтали). 0 = без ограничений.
+  max-radius: 0
+  # Границы по высоте, за которые порча не выходит.
+  min-y: -64
+  max-y: 320
+  # Ставить порчу на паузу, когда на сервере никого нет.
+  # false: порча растёт всё время, пока работает сервер (чанки плагин подгружает сам).
+  pause-when-empty: false
+  # Сколько миллисекунд за тик максимум тратить на порчу (защита от лагов).
+  max-ms-per-tick: 4.0
+  # Сколько блоков «статичной» порчи (скалк последнего метеорита, его обломки, взрывные зелья порчи)
+  # живая порча может поглотить за тик. Это отдельно от speed: такие блоки уже выглядят как порча,
+  # поэтому живая порча быстро забирает их себе и идёт дальше. 150 = до 3000 блоков в секунду.
+  absorb-per-tick: 150
+  # Подгружать чанки, куда растёт порча, даже если рядом нет игроков.
+  load-chunks: true
+  # Сколько чанков плагин может держать загруженными одновременно.
+  max-loaded-chunks: 36
+  # Сколько секунд держать подгруженный чанк.
+  chunk-keep-seconds: 20
+  # Заражает ли порча воду.
+  infect-water: true
+  # Блоки, которые порча никогда не трогает (дополнительно к неразрушимым:
+  # бедрок, барьер, командные блоки, порталы и т.д. исключены всегда).
+  excluded-blocks:
+    - LAVA
+    - FIRE
+    - SOUL_FIRE
+  # Во что превращаются заражённые блоки (вес = шанс).
+  # REINFORCED_DEEPSLATE нельзя сломать в выживании, убрать его можно только очищением.
+  visual:
+    SCULK: 96
+    SCULK_CATALYST: 4
+    REINFORCED_DEEPSLATE: 0
+  # Частицы и звуки при заражении блоков рядом с игроками.
+  effects: true
+  effects-chance: 0.15
+  # Запретить ванильным катализаторам из порчи распространять скалк при смерти мобов.
+  block-vanilla-sculk-spread: true
+
+epicenter:
+  # Игроки не могут ломать и ставить блоки в эпицентре.
+  protect: true
+  # Могут ли крикуны на дне ямы призывать Хранителя (Warden).
+  shriekers-can-summon: false
+  # Радиус защищённой зоны эпицентра (по горизонтали).
+  protect-radius: 11
+
+debuffs:
+  # Эффекты для игроков, которые стоят на порче.
+  enabled: true
+  # Формат: эффект:уровень(0 = I):длительность_в_тиках
+  effects:
+    - "darkness:0:60"
+    - "slowness:0:40"
+    - "wither:0:40"
+  # Надпись над хотбаром, когда игрок на порче.
+  actionbar: true
+  # Мобы на порче тоже получают урон.
+  mobs:
+    enabled: true
+    # Прямой урон в секунду (1 = полсердца). Дробное число = шанс.
+    damage-per-second: 1.0
+    # Эффекты для мобов (темнота на них не действует).
+    effects:
+      - "slowness:0:40"
+    # true: приручённые питомцы и мобы с бирками не получают урон.
+    spare-tamed: false
+    # Мобы, которых порча не трогает.
+    ignore:
+      - WARDEN
+      - ARMOR_STAND
+
+announce:
+  # Объявления в чат для всех игроков.
+  enabled: true
+  # Объявлять каждые N заражённых блоков. 0 = выключено.
+  milestone-step: 25000
+
+# Боссбар со статусом порчи: admins / all / off
+bossbar: admins
+
+potions:
+  # Ингредиент для превращения обычного зелья во взрывное (в зельеварке).
+  splash-ingredient: GUNPOWDER
+  cleansing:
+    # Неуклюжее зелье + этот ингредиент = зелье очищения.
+    ingredient: AMETHYST_SHARD
+    color: "#7FE3FF"
+    # После питья зелья очищения игрок N секунд не получает дебаффы порчи. 0 = выключено.
+    immunity-seconds: 20
+    # Радиус очистки порчи взрывным зельем.
+    splash-radius: 4
+    # Свои модели предметов из ресурспака (пусто = обычная бутылка нужного цвета).
+    model: ""
+    splash-model: ""
+  corruption:
+    # Неуклюжее зелье + этот ингредиент = зелье порчи.
+    ingredient: SCULK
+    color: "#0B4F4A"
+    # Длительность темноты, тошноты и яда от питьевого зелья (в секундах).
+    duration-seconds: 30
+    poison-level: 0
+    # Радиус заражения взрывным зельем.
+    splash-radius: 3
+    # true: заражаются только блоки, касающиеся воздуха (как «брызги»).
+    splash-surface-only: true
+    model: ""
+    splash-model: ""
+
+purified-block:
+  # Радиус, в котором очищенный блок убирает порчу и не даёт ей заражать.
+  radius: 2
+  # Модель из ресурспака.
+  model: "corruption:purified_block"
+
+# Очищенная броня: кожаная броня + очищенный блок в любой пустой клетке верстака.
+# Полный комплект защищает от порчи. Каждый недостающий кусок — +25% урона порчи.
+purified-armor:
+  # Цвет брони.
+  color: "#9FF3FF"
+  # Сколько блоков можно пройти по порче, пока каждый кусок теряет 1 прочности.
+  # Прочность как у кожаной брони; зачарование «Прочность» замедляет износ.
+  wear-blocks-per-point: 2.0
+  # Стоя на порче, броня теряет 1 прочности раз в столько секунд (0 = не теряет).
+  idle-wear-seconds: 10
+  # Урон порчи в секунду при неполной броне (умножается на 25% за каждый недостающий кусок).
+  # Без брони вообще действуют обычные дебаффы порчи (debuffs.effects).
+  damage-per-second: 0.5
+  # С какой доли урона добавляются эффекты ниже (0.5 = не хватает 2 кусков и больше).
+  effects-from-share: 0.5
+  partial-effects:
+    - "darkness:0:60"
+    - "slowness:0:40"
+  # Частицы очищения вокруг игрока в броне.
+  particles: true
+  # Свои модели из ресурспака (пусто = обычная кожаная броня нужного цвета).
+  models:
+    helmet: ""
+    chestplate: ""
+    leggings: ""
+    boots: ""
+
+# ============================================================
+#   М Е Т Е О Р И Т Н Ы Й   Д О Ж Д Ь
+#   Первый /porcha start запускает дождь. Сначала падают маленькие метеориты,
+#   потом средние, потом большие, и в конце последний огромный — в центр мира.
+#   Только после него открывается Бездна и начинает расползаться порча.
+#   Почти всё меняется в меню: /porcha menu
+# ============================================================
+meteors:
+  enabled: true
+  # Ускорение всего расписания (2 = вдвое быстрее).
+  time-scale: 1.0
+  # Множитель количества метеоритов за раз.
+  intensity: 1.0
+  # Через сколько секунд после старта упадёт первый метеорит.
+  first-delay-seconds: 10
+  # Максимум метеоритов в воздухе одновременно (защита от лагов).
+  max-falling: 12
+  # Время падения обычного метеорита с пика неба до земли (сек).
+  fall-seconds: 4.0
+  # На сколько блоков выше вершины мира появляется метеорит.
+  spawn-height-above-world: 30
+  # Наклон полёта: 0 = вертикально, 0.45 = заметно наискосок.
+  slant: 0.45
+  # Множитель дальности прорисовки метеорита в небе.
+  view-range: 8
+  damage: true
+  damage-multiplier: 1.0
+  # Кратеры. false: метеорит просто ложится на землю.
+  destroy-blocks: true
+  # Огонь на метеорите после падения.
+  fire: true
+  # Блоки, разлетающиеся при ударе.
+  debris: true
+  debris-multiplier: 1.0
+  # Содержимое разрушенных сундуков выпадает, а не пропадает.
+  drop-container-items: true
+  # Тряска камеры.
+  shake: true
+  shake-multiplier: 1.0
+  # Множитель частиц (меньше — легче для слабых ПК).
+  particles-multiplier: 1.0
+  books-chance-multiplier: 1.0
+  announce-stages: true
+  # Доля метеоритов прошлого размера в начале нового этапа (плавный переход).
+  blend: 0.6
+  # Сколько миллисекунд за тик можно тратить на кратеры.
+  max-ms-per-tick: 15
+
+  # Куда падают метеориты (веса = доли).
+  locations:
+    near-players: 30
+    whole-map: 10
+    around-center: 60
+    # Радиус вокруг центра мира.
+    center-radius: 250
+    # Расстояние от случайного игрока.
+    near-player-min: 15
+    near-player-max: 90
+    # Отступ от границы мира для падений «по всей карте».
+    map-margin: 64
+
+  # Этапы. Интервал (сек) и количество за раз меняются плавно от начала к концу этапа.
+  stages:
+    small:
+      duration-minutes: 45
+      interval-start: 900
+      interval-end: 300
+      count-start: 1
+      count-end: 1
+    medium:
+      duration-minutes: 45
+      interval-start: 360
+      interval-end: 90
+      count-start: 1
+      count-end: 2
+    large:
+      duration-minutes: 40
+      interval-start: 120
+      interval-end: 20
+      count-start: 1
+      count-end: 4
+
+  # Последний огромный метеорит (падает в center.x / center.z).
+  final:
+    # Обратный отсчёт перед падением (сек).
+    warning-seconds: 60
+    fall-seconds: 12
+    diameter: 40
+    crater-radius: 52
+    crater-depth: 18
+    # Урон в точке удара; опасный радиус не больше двух диаметров.
+    damage: 200
+    danger-radius: 80
+    # Сила тряски (градусы).
+    shake: 20
+    # Насколько далеко волна покроет землю скалком.
+    sculk-cover-radius: 100
+    # Сколько блоков скалка разлетится во все стороны.
+    debris: 220
+    # Толщина стенок расколотого метеорита и число трещин.
+    shell-thickness: 4
+    cracks: 5
+    # Через сколько секунд после удара в ядре откроется Бездна.
+    epicenter-delay-seconds: 8
+    # Белая вспышка у всех игроков (нужен ресурспак).
+    flash: true
+
+  # Дно кратера: обожжённая порода.
+  crater-floor-chance: 0.55
+  crater-floor:
+    BLACKSTONE: 25
+    BASALT: 20
+    MAGMA_BLOCK: 10
+    COBBLESTONE: 15
+    GRAVEL: 15
+    COARSE_DIRT: 15
+  # Высота вала вокруг кратера (доля глубины).
+  rim-height-mult: 0.35
+
+  # Размеры. diameter-min/max — диаметр шара; кратер и опасный радиус — в диаметрах.
+  # sculk-start/end — доля скалка в начале и в конце своего этапа (жилы растут с каждым метеоритом).
+  # ore-density — доля руды в породе. book-chance — шанс сундука с книгой-подсказкой внутри.
+  tiers:
+    small:
+      diameter-min: 2
+      diameter-max: 3
+      crater-radius-mult: 1.5
+      crater-depth-mult: 0.7
+      damage: 24
+      danger-radius-mult: 2.0
+      shake: 2.0
+      shake-radius: 70
+      shake-seconds: 1.5
+      debris: 6
+      fire-seconds: 20
+      ore-density: 0.10
+      sculk-start: 0.0
+      sculk-end: 0.06
+      book-chance: 0.08
+      crust-chance: 0.5
+      base: {STONE: 40, COBBLESTONE: 25, ANDESITE: 10, TUFF: 10, DEEPSLATE: 8, GRAVEL: 7}
+      crust: {BLACKSTONE: 30, BASALT: 25, MAGMA_BLOCK: 20, COBBLED_DEEPSLATE: 20, NETHERRACK: 5}
+      ores: {COAL_ORE: 40, IRON_ORE: 35, GOLD_ORE: 15, COPPER_ORE: 10}
+      sculk: {SCULK: 95, SCULK_CATALYST: 5}
+    medium:
+      diameter-min: 4
+      diameter-max: 6
+      crater-radius-mult: 1.35
+      crater-depth-mult: 0.6
+      damage: 45
+      danger-radius-mult: 2.0
+      shake: 5.0
+      shake-radius: 130
+      shake-seconds: 2.5
+      debris: 16
+      fire-seconds: 40
+      ore-density: 0.14
+      sculk-start: 0.06
+      sculk-end: 0.3
+      book-chance: 0.2
+      crust-chance: 0.55
+      base: {STONE: 30, DEEPSLATE: 25, COBBLED_DEEPSLATE: 15, TUFF: 15, ANDESITE: 10, CALCITE: 5}
+      crust: {BLACKSTONE: 30, BASALT: 25, MAGMA_BLOCK: 25, OBSIDIAN: 5, NETHERRACK: 15}
+      ores: {COAL_ORE: 22, IRON_ORE: 28, GOLD_ORE: 16, COPPER_ORE: 10, REDSTONE_ORE: 8, LAPIS_ORE: 4, RAW_IRON_BLOCK: 6, COAL_BLOCK: 4, RAW_GOLD_BLOCK: 2}
+      sculk: {SCULK: 86, SCULK_CATALYST: 8, REINFORCED_DEEPSLATE: 6}
+    large:
+      diameter-min: 7
+      diameter-max: 10
+      crater-radius-mult: 1.2
+      crater-depth-mult: 0.55
+      damage: 90
+      danger-radius-mult: 2.0
+      shake: 9.0
+      shake-radius: 220
+      shake-seconds: 4
+      debris: 32
+      fire-seconds: 60
+      ore-density: 0.18
+      sculk-start: 0.3
+      sculk-end: 0.65
+      book-chance: 0.4
+      crust-chance: 0.6
+      base: {DEEPSLATE: 40, COBBLED_DEEPSLATE: 20, TUFF: 15, BLACKSTONE: 15, SMOOTH_BASALT: 10}
+      crust: {BLACKSTONE: 25, BASALT: 20, MAGMA_BLOCK: 30, OBSIDIAN: 10, NETHERRACK: 15}
+      ores: {DEEPSLATE_IRON_ORE: 22, DEEPSLATE_GOLD_ORE: 15, DEEPSLATE_COAL_ORE: 12, DEEPSLATE_REDSTONE_ORE: 8, DEEPSLATE_LAPIS_ORE: 7, DEEPSLATE_DIAMOND_ORE: 3, DEEPSLATE_EMERALD_ORE: 2, RAW_IRON_BLOCK: 9, RAW_GOLD_BLOCK: 6, COAL_BLOCK: 5, RAW_COPPER_BLOCK: 4, LAPIS_BLOCK: 1}
+      sculk: {SCULK: 76, SCULK_CATALYST: 10, REINFORCED_DEEPSLATE: 14}
+    final:
+      fire-seconds: 90
+      sculk: {SCULK: 78, SCULK_CATALYST: 9, REINFORCED_DEEPSLATE: 13}
+
+  # Книги-подсказки в сундуках внутри метеоритов. stage: small / medium / large / any.
+  # Страницы в формате MiniMessage.
+  books:
+    - title: "Записи звездочёта"
+      author: "Звездочёт Ирвин"
+      stage: small
+      pages:
+        - "<dark_gray>День первый.\n\nС неба падают камни. Небольшие, горячие, пахнут серой. Я подобрал один, ещё тёплый. Внутри — обычная руда.\n\nНо почему звёзды над центром мира гаснут одна за другой?"
+        - "<dark_gray>Я считаю падения. Их всё больше.\n\nЕсли так пойдёт и дальше, скоро они станут крупнее. Небо будто прогибается под чем-то тяжёлым."
+    - title: "Обрывок дневника"
+      author: "Неизвестный шахтёр"
+      stage: small
+      pages:
+        - "<dark_gray>Расколол камень, что упал у реки. Железо, золото — богатство!\n\nНо в одной трещине было что-то тёмное. Мягкое. Оно... шевельнулось? Наверное, показалось."
+    - title: "Тёмные жилы"
+      author: "Алхимик Мирра"
+      stage: medium
+      pages:
+        - "<dark_gray>В новых камнях всё больше тёмных жил. Скалк. Он глотает звук — даже мой молоток бьёт беззвучно.\n\nЯ узнала его. О нём писали древние: живой Скалк, что был запечатан под миром."
+        - "<dark_gray>Если они правы, камни не просто падают. Их что-то <i>зовёт</i>. Что-то, что ждёт в самом центре мира.\n\nАметист глушит его голос. Запасайтесь аметистом."
+    - title: "Предупреждение"
+      author: "Хранитель печати"
+      stage: medium
+      pages:
+        - "<dark_red>Кто бы ни читал это —\n\nпечать слабеет. Каждый упавший камень бьёт по ней, как молот.\n\nКогда упадёт последний, самый большой, Бездна откроется."
+    - title: "Последние строки"
+      author: "Звездочёт Ирвин"
+      stage: large
+      pages:
+        - "<dark_gray>Я видел ЕГО. Над центром мира, за облаками, висит камень размером с гору. Он целиком из скалка.\n\nОн падает. Медленно, но падает."
+        - "<dark_red>Не стойте в центре мира, когда небо станет белым.\n\nПосле удара порча поползёт из ядра во все стороны. Не по воздуху — только по земле и воде. Вверх и вниз — медленно."
+    - title: "Рецепт спасения"
+      author: "Алхимик Мирра"
+      stage: large
+      pages:
+        - "<dark_aqua>Неуклюжее зелье + осколок аметиста = Зелье очищения.\nДобавь порох — и оно очистит землю вокруг.\n\nСоты, голубой бетон и четыре зелья очищения дадут блок, которого порча не коснётся."
+        - "<dark_aqua>Кожаная броня с очищенным блоком на верстаке защитит тело. Но и она изнашивается, когда ходишь по порче.\n\nБерегите её."
+    - title: "Шёпот"
+      author: "???"
+      stage: any
+      pages:
+        - "<dark_gray><obf>ааааа</obf>\n\n...мы слышим вас...\n\n...скоро...\n\n<obf>ааааа</obf>"
+
+# ============================================================
+#   Тексты. Формат MiniMessage: https://docs.advntr.dev/minimessage/format
+# ============================================================
+messages:
+  prefix: "<dark_aqua>☣ <gray>Порча <dark_gray>» <gray>"
+  no-permission: "<red>Недостаточно прав."
+  # --- предметы ---
+  item-cleansing-name: "<aqua>Зелье очищения"
+  item-cleansing-lore: "<gray>Снимает все эффекты.|<gray>Ненадолго защищает от порчи."
+  item-cleansing-splash-name: "<aqua>Взрывное зелье очищения"
+  item-cleansing-splash-lore: "<gray>Очищает порчу в радиусе <white>{radius}</white> бл."
+  item-corruption-name: "<dark_aqua>Зелье порчи"
+  item-corruption-lore: "<dark_gray>???"
+  item-corruption-splash-name: "<dark_aqua>Взрывное зелье порчи"
+  item-corruption-splash-lore: "<gray>Заражает блоки в радиусе <white>{radius}</white> бл.|<dark_gray>Это заражение не распространяется."
+  item-purified-name: "<aqua>Очищенный блок"
+  item-purified-lore: "<gray>Не поддаётся порче.|<gray>Очищает всё в радиусе <white>{radius}</white> бл.|<gray>и не даёт порче туда вернуться."
+  # --- объявления для всех ---
+  announce-awaken-title: "<dark_aqua><bold>ПОРЧА ПРОБУДИЛАСЬ"
+  announce-awaken-subtitle: "<gray>Что-то проснулось в центре мира…"
+  announce-awaken-chat: "<dark_aqua>В центре мира разверзлась бездна. Порча начала расползаться…"
+  announce-resume: "<dark_aqua>Порча снова расползается."
+  announce-pause: "<gray>Порча затихла… на время."
+  announce-milestone: "<dark_aqua>Порча поглотила уже <white>{count}</white> блоков."
+  announce-countdown: "<dark_aqua>Порча пробудится через <white>{time}</white>."
+  announce-surge: "<red>Порча бушует! Скорость распространения выросла в <white>{mult}</white> раз."
+  actionbar-on-corruption: "<dark_aqua>☣ Вы стоите на порче"
+  immunity: "<aqua>Вы чувствуете чистоту. Порча не тронет вас <white>{seconds}</white> сек."
+  # --- боссбар ---
+  bossbar: "<dark_aqua>☣ Порча <dark_gray>| <white>{state}</white> <dark_gray>| <gray>{count} блоков <dark_gray>| <gray>{speed} бл/с"
+  state-active: "активна"
+  state-paused: "на паузе"
+  state-scheduled: "старт через {time}"
+  state-building: "пробуждение"
+  state-idle: "не запущена"
+  # --- эпицентр ---
+  epicenter-protected: "<red>Эпицентр порчи нельзя изменять."
+  # --- очищенная броня ---
+  item-armor-helmet-name: "<aqua>Очищенный шлем"
+  item-armor-chestplate-name: "<aqua>Очищенный нагрудник"
+  item-armor-leggings-name: "<aqua>Очищенные поножи"
+  item-armor-boots-name: "<aqua>Очищенные ботинки"
+  item-armor-lore: "<gray>Защищает от порчи.|<gray>Изнашивается, когда вы ходите по ней.|<dark_gray>Полный комплект — полная защита."
+  actionbar-armor-full: "<aqua>☣ Очищенная броня защищает вас"
+  actionbar-armor-partial: "<dark_aqua>☣ Порча пробивает броню: <white>{percent}%</white> урона"
+  # --- метеориты ---
+  meteor-start-title: "<gold><bold>НЕБО ГОРИТ"
+  meteor-start-subtitle: "<gray>С неба начинают падать камни…"
+  meteor-start-chat: "<gold>☄ Начался метеоритный дождь. Камни падают с неба — берегитесь и ищите их: внутри руда."
+  meteor-stage-medium: "<gold>☄ Метеориты становятся крупнее. В их жилах всё больше тёмного скалка…"
+  meteor-stage-large: "<red>☄ Небо раскалывается! Падают огромные метеориты, и их всё больше."
+  state-meteors: "☄ метеориты: {stage}, след. через {time}"
+  state-meteors-paused: "☄ метеориты на паузе"
+  state-meteors-final: "☄ ПАДАЕТ ПОСЛЕДНИЙ МЕТЕОРИТ"
+  final-warning-title: "<dark_red><bold>☄ НЕБО РАСКАЛЫВАЕТСЯ"
+  final-warning-subtitle: "<gray>Что-то огромное летит к центру мира…"
+  final-warning-chat: "<dark_red>☄ Последний метеорит упадёт в <white>{x} {z}</white> через <white>{time}</white> сек! Бегите от центра мира!"
+  final-countdown: "<dark_red>☄ До удара: <white>{time}</white>"
+  final-bossbar-warning: "<dark_red>☄ Последний метеорит: <white>{time}</white> сек"
+  final-bossbar-fall: "<red><bold>☄ ПАДАЕТ — <white>{time}</white>"
+  final-fall-title: "<dark_red><bold>☄"
+  final-fall-subtitle: "<red>Он падает…"
+  # --- меню ---
+  menu-meteors-disabled: "<red>Метеоритный дождь выключен (meteors.enabled). Включите его в меню эффектов."
+  menu-reloaded: "<green>Конфиг перезагружен."
+  menu-test-meteor: "<green>Тестовый метеорит летит в <white>{x} {z}</white>."
